@@ -7,39 +7,37 @@
     android:orientation="vertical"
     android:padding="20dp">
 
+    <!-- App Header Requirement -->
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-        
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_centerInParent="true">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/cine_text"
-                android:textSize="24sp"
-                android:textColor="@color/white" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:text="@string/fast_text"
-                android:textSize="24sp"
-                android:textColor="@android:color/holo_red_dark" />
-        </LinearLayout>
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="16dp">
 
         <TextView
-            android:id="@+id/menu_icon"
+            android:id="@+id/tvCine"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:text="Cine"
+            android:textColor="@color/white"
+            android:textSize="32sp" />
+
+        <TextView
+            android:id="@+id/tvFast"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/tvCine"
+            android:text="Fast"
+            android:textColor="@android:color/holo_red_dark"
+            android:textSize="32sp" />
+
+        <ImageView
+            android:id="@+id/ivLastBookingMenu"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
-            android:background="?attr/selectableItemBackground"
+            android:src="@android:drawable/ic_menu_more"
             android:clickable="true"
             android:focusable="true"
             android:paddingStart="12dp"
