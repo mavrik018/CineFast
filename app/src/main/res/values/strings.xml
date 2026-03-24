@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">CineFast</string>
+    <string name="fast_text">FAST</string>
+    <string name="cine_text">Cine</string>
+</resources>
