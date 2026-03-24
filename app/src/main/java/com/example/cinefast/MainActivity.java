@@ -27,4 +27,17 @@ public class MainActivity extends AppCompatActivity {
                     .commit();
         }
     }
+
+    public void navigateToSeatSelection(com.example.cinefast.models.Movie movie) {
+        android.os.Bundle bundle = new android.os.Bundle();
+        bundle.putSerializable("selected_movie", movie);
+        
+        com.example.cinefast.fragments.SeatSelectionFragment fragment = new com.example.cinefast.fragments.SeatSelectionFragment();
+        fragment.setArguments(bundle);
+        
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragment_container, fragment)
+                .addToBackStack(null)
+                .commit();
+    }
 }
