@@ -44,8 +44,8 @@ public class HomeFragment extends Fragment {
         }).attach();
         
         menuIcon.setOnClickListener(v -> {
-            // We will handle 'View Last Booking' later
-            Toast.makeText(getContext(), "View Last Booking", Toast.LENGTH_SHORT).show();
+            // We will handle 'View Last Booking' later in Step 8
+            Toast.makeText(getContext(), "View Last Booking (Coming Soon)", Toast.LENGTH_SHORT).show();
         });
         
         return view;

@@ -3,24 +3,44 @@ package com.example.cinefast.models;
 import java.io.Serializable;
 
 public class Snack implements Serializable {
-    private int imageResId;
+    private String emoji;
+    private int bgColor;
     private String name;
+    private String description;
     private double price;
     private int quantity; // Defaults to 0
 
-    public Snack(int imageResId, String name, double price) {
-        this.imageResId = imageResId;
+    public Snack(String emoji, int bgColor, String name, String description, double price) {
+        this.emoji = emoji;
+        this.bgColor = bgColor;
         this.name = name;
+        this.description = description;
         this.price = price;
         this.quantity = 0;
     }
 
-    public int getImageResId() {
-        return imageResId;
+    public String getEmoji() {
+        return emoji;
     }
 
-    public void setImageResId(int imageResId) {
-        this.imageResId = imageResId;
+    public void setEmoji(String emoji) {
+        this.emoji = emoji;
+    }
+
+    public int getBgColor() {
+        return bgColor;
+    }
+
+    public void setBgColor(int bgColor) {
+        this.bgColor = bgColor;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public String getName() {
