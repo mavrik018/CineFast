@@ -47,8 +47,6 @@
     </RelativeLayout>
 
 
-
-    <!-- Tabs Requirement -->
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tabLayout"
         android:layout_width="match_parent"
@@ -57,8 +55,7 @@
         app:tabIndicatorColor="@android:color/holo_red_dark"
         app:tabSelectedTextColor="@android:color/holo_red_dark"
         app:tabTextColor="@android:color/darker_gray" />
-
-    <!-- ViewPager2 for Fragments -->
+        
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/viewPager"
         android:layout_width="match_parent"
