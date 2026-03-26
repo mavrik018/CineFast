@@ -22,6 +22,8 @@ import java.util.ArrayList;
 
 public class SeatSelectionFragment extends Fragment {
     
+    public static java.util.HashMap<String, java.util.ArrayList<String>> globallyBookedSeats = new java.util.HashMap<>();
+    
     TextView tvMovieName, tvSeatInfo;
     Button btnBack, btnBookSeats, btnProceedToSnacks;
     ArrayList<View> allSeats = new ArrayList<>();
@@ -184,7 +186,19 @@ public class SeatSelectionFragment extends Fragment {
             allSeats.add(seatView);
             seatView.setTag(seatNumber);
 
-            seatView.setOnClickListener(view -> toggleSeatSelection(seatView, seatNumber));
+            String movieTitle = selectedMovie != null ? selectedMovie.getTitle() : "Unknown";
+            java.util.ArrayList<String> bookedForMovie = globallyBookedSeats.get(movieTitle);
+            if (bookedForMovie == null) {
+                bookedForMovie = new java.util.ArrayList<>();
+            }
+
+            if (bookedForMovie.contains(seatNumber)) {
+                seatView.setBackgroundColor(COLOR_BOOKED);
+                seatView.setEnabled(false);
+                seatView.setClickable(false);
+            } else {
+                seatView.setOnClickListener(view -> toggleSeatSelection(seatView, seatNumber));
+            }
         }
     }
 

@@ -108,7 +108,21 @@ public class TicketSummaryFragment extends Fragment {
         backButton.setOnClickListener(view -> getParentFragmentManager().popBackStack());
 
         confirm.setOnClickListener(view -> {
-            // Save Last Booking to SharedPreferences
+            // Save newly securely booked seats to static map
+            java.util.ArrayList<String> bookedForMovie = com.example.cinefast.fragments.SeatSelectionFragment.globallyBookedSeats.get(movieName);
+            if (bookedForMovie == null) {
+                bookedForMovie = new java.util.ArrayList<>();
+            }
+            if (seats != null && !seats.isEmpty()) {
+                String[] bookedArray = seats.split(", ");
+                for (String s : bookedArray) {
+                    if (!s.trim().isEmpty() && !bookedForMovie.contains(s.trim())) {
+                        bookedForMovie.add(s.trim());
+                    }
+                }
+                com.example.cinefast.fragments.SeatSelectionFragment.globallyBookedSeats.put(movieName, bookedForMovie);
+            }
+
             SharedPreferences sharedPreferences = requireActivity().getSharedPreferences("CineFastPrefs", Context.MODE_PRIVATE);
             SharedPreferences.Editor editor = sharedPreferences.edit();
             editor.putString("last_movie_name", movieName);
