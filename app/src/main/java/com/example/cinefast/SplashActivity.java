@@ -32,10 +32,14 @@ public class SplashActivity extends AppCompatActivity {
     }
     private void moveToDashboard() {
         new Handler().postDelayed(()->{
-            startActivity(new Intent(SplashActivity.this, OnBoarding.class));
+            android.content.SharedPreferences prefs = getSharedPreferences("cinefast_session_pref_v3", MODE_PRIVATE);
+            if (prefs.getBoolean("isLoggedIn", false)) {
+                startActivity(new Intent(SplashActivity.this, MainActivity.class));
+            } else {
+                startActivity(new Intent(SplashActivity.this, OnBoarding.class));
+            }
             finish();
         }, 5000);
-
     }
     private void init()
     {

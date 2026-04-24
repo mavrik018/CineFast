@@ -39,7 +39,7 @@ public class OnBoarding extends AppCompatActivity {
     {
         btn.setOnClickListener(
                 view -> {
-                    Intent itent = new Intent(this, MainActivity.class);
+                    Intent itent = new Intent(this, LoginActivity.class);
                     startActivity(itent);
                     finish();
                 }

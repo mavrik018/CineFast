@@ -30,10 +30,10 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         
         sharedPreferences = getSharedPreferences(PREF_NAME, MODE_PRIVATE);
-        if (sharedPreferences.getBoolean(KEY_LOGGED_IN, false)) {
-            startMainActivity();
-            return;
-        }
+       // if (sharedPreferences.getBoolean(KEY_LOGGED_IN, false)) {
+         //   startMainActivity();
+           // return;
+        //}
 
         setContentView(R.layout.activity_login);
 
