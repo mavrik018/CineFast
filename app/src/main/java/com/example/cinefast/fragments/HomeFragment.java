@@ -45,7 +45,6 @@ public class HomeFragment extends Fragment {
             }
         }).attach();
 
-        // Optional: Customizing tab text styling since xml doesn't fully support all tab styling easily for selected text color
         tabLayout.setTabTextColors(getResources().getColor(android.R.color.darker_gray), getResources().getColor(android.R.color.white));
 
         ivLastBookingMenu.setOnClickListener(v -> showLastBooking());
