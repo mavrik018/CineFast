@@ -2,4 +2,7 @@
     <string name="app_name">CineFast</string>
     <string name="fast_text">FAST</string>
     <string name="cine_text">Cine</string>
+    <string name="nav_open">Open Navigation Drawer</string>
+    <string name="nav_close">Close Navigation Drawer</string>
+
 </resources>
