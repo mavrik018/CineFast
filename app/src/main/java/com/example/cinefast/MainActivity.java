@@ -57,8 +57,10 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                     .replace(R.id.fragment_container, new HomeFragment())
                     .commit();
         } else if (id == R.id.nav_bookings) {
-            // My Bookings Fragment (to be implemented in Phase 5)
-            Toast.makeText(this, "My Bookings clicked", Toast.LENGTH_SHORT).show();
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.fragment_container, new com.example.cinefast.fragments.MyBookingsFragment())
+                    .addToBackStack(null)
+                    .commit();
         } else if (id == R.id.nav_logout) {
             handleLogout();
         }

@@ -123,6 +123,25 @@ public class TicketSummaryFragment extends Fragment {
                 com.example.cinefast.fragments.SeatSelectionFragment.globallyBookedSeats.put(movieName, bookedForMovie);
             }
 
+            // Save to Firebase Realtime Database
+            com.google.firebase.auth.FirebaseUser user = com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser();
+            if (user != null) {
+                String userId = user.getUid();
+                com.google.firebase.database.DatabaseReference ref = com.google.firebase.database.FirebaseDatabase.getInstance().getReference("bookings");
+                String bookingId = ref.push().getKey();
+                
+                String currentDate = new java.text.SimpleDateFormat("dd-MM-yyyy HH:mm", java.util.Locale.getDefault()).format(new java.util.Date());
+                
+                com.example.cinefast.models.Booking booking = new com.example.cinefast.models.Booking(
+                        bookingId, userId, movieName, seats, snacks, grandTotal, currentDate);
+                
+                if (bookingId != null) {
+                    ref.child(bookingId).setValue(booking)
+                        .addOnSuccessListener(aVoid -> Toast.makeText(getContext(), "Booking synced to cloud!", Toast.LENGTH_SHORT).show())
+                        .addOnFailureListener(e -> Toast.makeText(getContext(), "Failed to sync booking", Toast.LENGTH_SHORT).show());
+                }
+            }
+
             SharedPreferences sharedPreferences = requireActivity().getSharedPreferences("CineFastPrefs", Context.MODE_PRIVATE);
             SharedPreferences.Editor editor = sharedPreferences.edit();
             editor.putString("last_movie_name", movieName);
@@ -130,7 +149,7 @@ public class TicketSummaryFragment extends Fragment {
             editor.putFloat("last_grand_total", (float) grandTotal);
             editor.apply();
 
-            Toast.makeText(getContext(), "Booking Confirmed & Saved!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), "Booking Confirmed!", Toast.LENGTH_SHORT).show();
 
             String ticketDetails = "Movie: " + movieName + "\n" +
                     "Seats: " + seats + "\n" +
