@@ -1,0 +1,58 @@
+[
+  {
+    "title": "The Dark Knight",
+    "genreOrDuration": "Action • 152 min",
+    "trailerUrl": "https://www.youtube.com/watch?v=EXeTwQWrcwY",
+    "isComingSoon": false,
+    "ticketPrice": 15.0,
+    "imageName": "dark_night"
+  },
+  {
+    "title": "Inception",
+    "genreOrDuration": "Sci-Fi • 148 min",
+    "trailerUrl": "https://www.youtube.com/watch?v=YoHD9XEInc0",
+    "isComingSoon": false,
+    "ticketPrice": 15.0,
+    "imageName": "inception"
+  },
+  {
+    "title": "Interstellar",
+    "genreOrDuration": "Sci-Fi • 169 min",
+    "trailerUrl": "https://www.youtube.com/watch?v=zSWdZVtXT7E",
+    "isComingSoon": false,
+    "ticketPrice": 20.0,
+    "imageName": "interstellar"
+  },
+  {
+    "title": "Avengers: Endgame",
+    "genreOrDuration": "Action • 181 min",
+    "trailerUrl": "https://www.youtube.com/watch?v=TcMBFSGVi1c",
+    "isComingSoon": false,
+    "ticketPrice": 18.0,
+    "imageName": "avengers"
+  },
+  {
+    "title": "Spider-Man: No Way Home",
+    "genreOrDuration": "Action • 148 min",
+    "trailerUrl": "https://www.youtube.com/watch?v=JfVOs4VSpmA",
+    "isComingSoon": true,
+    "ticketPrice": 0.0,
+    "imageName": "spiderman"
+  },
+  {
+    "title": "Dune",
+    "genreOrDuration": "Sci-Fi • 155 min",
+    "trailerUrl": "https://www.youtube.com/watch?v=n9xhKvTKcWE",
+    "isComingSoon": true,
+    "ticketPrice": 0.0,
+    "imageName": "dune"
+  },
+  {
+    "title": "Top Gun: Maverick",
+    "genreOrDuration": "Action • 130 min",
+    "trailerUrl": "https://www.youtube.com/watch?v=giXcoVnwO20",
+    "isComingSoon": true,
+    "ticketPrice": 0.0,
+    "imageName": "topgun"
+  }
+]

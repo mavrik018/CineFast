@@ -51,12 +51,19 @@ public class SnacksFragment extends Fragment {
         tvGrandTotal = view.findViewById(R.id.tvGrandTotal);
         lvSnacks = view.findViewById(R.id.lvSnacks);
 
-        snackList = new ArrayList<>();
-        snackList.add(new Snack("🍿", Color.parseColor("#FF8C00"), "Popcorn", "Large / Buttered", 8.99));
-        snackList.add(new Snack("🧀", Color.parseColor("#FF8C00"), "Nachos", "With Cheese Dip", 7.99));
-        snackList.add(new Snack("🥤", Color.parseColor("#E63946"), "Soft Drink", "Large / Any Flavor", 5.99));
-        snackList.add(new Snack("🍬", Color.parseColor("#9D4EDD"), "Candy Mix", "Assorted Candies", 6.99));
-        snackList.add(new Snack("🌭", Color.parseColor("#FF8C00"), "Hot Dog", "With Toppings", 5.49));
+        com.example.cinefast.database.SnackDBManager manager = new com.example.cinefast.database.SnackDBManager(getContext());
+        manager.open();
+        snackList = manager.getAllSnacks();
+
+        if (snackList.isEmpty()) {
+            manager.addSnack(new Snack("🍿", android.graphics.Color.parseColor("#FF8C00"), "Popcorn", "Large / Buttered", 8.99));
+            manager.addSnack(new Snack("🧀", android.graphics.Color.parseColor("#FF8C00"), "Nachos", "With Cheese Dip", 7.99));
+            manager.addSnack(new Snack("🥤", android.graphics.Color.parseColor("#E63946"), "Soft Drink", "Large / Any Flavor", 5.99));
+            manager.addSnack(new Snack("🍬", android.graphics.Color.parseColor("#9D4EDD"), "Candy Mix", "Assorted Candies", 6.99));
+            manager.addSnack(new Snack("🌭", android.graphics.Color.parseColor("#FF8C00"), "Hot Dog", "With Toppings", 5.49));
+            snackList = manager.getAllSnacks();
+        }
+        manager.close();
 
         adapter = new SnackAdapter(getContext(), snackList, this::updateTotal);
         lvSnacks.setAdapter(adapter);

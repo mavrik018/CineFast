@@ -32,9 +32,12 @@ public class ComingSoonFragment extends Fragment {
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         
         movieList = new ArrayList<>();
-        movieList.add(new Movie(R.drawable.spiderman, "Spider-Man: No Way Home", "Action • 148 min", "https://www.youtube.com/watch?v=JfVOs4VSpmA", true, 0.0));
-        movieList.add(new Movie(R.drawable.dune, "Dune", "Sci-Fi • 155 min", "https://www.youtube.com/watch?v=n9xhKvTKcWE", true, 0.0));
-        movieList.add(new Movie(R.drawable.topgun, "Top Gun: Maverick", "Action • 130 min", "https://www.youtube.com/watch?v=giXcoVnwO20", true, 0.0));
+        ArrayList<Movie> allMovies = com.example.cinefast.utils.JsonParser.getMoviesFromJson(getContext());
+        for (Movie movie : allMovies) {
+            if (movie.isComingSoon()) {
+                movieList.add(movie);
+            }
+        }
         
         adapter = new MovieAdapter(getContext(), movieList);
         recyclerView.setAdapter(adapter);

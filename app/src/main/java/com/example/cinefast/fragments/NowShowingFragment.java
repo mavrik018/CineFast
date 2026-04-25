@@ -32,10 +32,12 @@ public class NowShowingFragment extends Fragment {
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         
         movieList = new ArrayList<>();
-        movieList.add(new Movie(R.drawable.dark_night, "The Dark Knight", "Action • 152 min", "https://www.youtube.com/watch?v=EXeTwQWrcwY", false, 15.0));
-        movieList.add(new Movie(R.drawable.inception, "Inception", "Sci-Fi • 148 min", "https://www.youtube.com/watch?v=YoHD9XEInc0", false, 15.0));
-        movieList.add(new Movie(R.drawable.interstellar, "Interstellar", "Sci-Fi • 169 min", "https://www.youtube.com/watch?v=zSWdZVtXT7E", false, 20.0));
-        movieList.add(new Movie(R.drawable.avengers, "Avengers: Endgame", "Action • 181 min", "https://www.youtube.com/watch?v=TcMBFSGVi1c", false, 18.0));
+        ArrayList<Movie> allMovies = com.example.cinefast.utils.JsonParser.getMoviesFromJson(getContext());
+        for (Movie movie : allMovies) {
+            if (!movie.isComingSoon()) {
+                movieList.add(movie);
+            }
+        }
         
         adapter = new MovieAdapter(getContext(), movieList);
         recyclerView.setAdapter(adapter);

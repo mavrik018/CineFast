@@ -32,7 +32,7 @@ public class HomeFragment extends Fragment {
 
         tabLayout = view.findViewById(R.id.tabLayout);
         viewPager = view.findViewById(R.id.viewPager);
-        ivLastBookingMenu = view.findViewById(R.id.ivLastBookingMenu);
+        ivLastBookingMenu = getActivity().findViewById(R.id.ivLastBookingMenu);
 
         HomePagerAdapter adapter = new HomePagerAdapter(this);
         viewPager.setAdapter(adapter);
@@ -47,8 +47,10 @@ public class HomeFragment extends Fragment {
 
         tabLayout.setTabTextColors(getResources().getColor(android.R.color.darker_gray), getResources().getColor(android.R.color.white));
 
-        ivLastBookingMenu.setOnClickListener(v -> showLastBooking());
-
+        if (ivLastBookingMenu != null) {
+            ivLastBookingMenu.setOnClickListener(v -> showLastBooking());
+        }
+        
         return view;
     }
 
