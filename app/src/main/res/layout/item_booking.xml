@@ -11,86 +11,81 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="12dp">
+
+        <ImageView
+            android:id="@+id/iv_movie_poster"
+            android:layout_width="76dp"
+            android:layout_height="112dp"
+            android:layout_marginEnd="12dp"
+            android:background="#333333"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_launcher_foreground" />
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:layout_weight="1"
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/tv_movie_name"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:text="Movie Name"
                 android:textColor="@color/white"
-                android:textSize="18sp"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tv_booking_date"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Date"
+                android:layout_marginTop="4dp"
+                android:text="Date &amp; Time"
                 android:textColor="@android:color/darker_gray"
                 android:textSize="12sp" />
-        </LinearLayout>
 
-        <TextView
-            android:id="@+id/tv_seats"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Seats: ..."
-            android:textColor="#BBBBBB"
-            android:textSize="14sp" />
+            <TextView
+                android:id="@+id/tv_seats"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Seats: ..."
+                android:textColor="#BBBBBB"
+                android:textSize="14sp" />
 
-        <TextView
-            android:id="@+id/tv_snacks"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Snacks: ..."
-            android:textColor="#BBBBBB"
-            android:textSize="14sp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="12dp"
-            android:background="#333333" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            <TextView
+                android:id="@+id/tv_snacks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Snacks: ..."
+                android:textColor="#BBBBBB"
+                android:textSize="14sp" />
 
             <TextView
                 android:id="@+id/tv_total"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:layout_marginTop="8dp"
                 android:text="Total: $0.00"
                 android:textColor="@android:color/holo_red_dark"
-                android:textSize="16sp"
+                android:textSize="14sp"
                 android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/btn_cancel"
-                android:layout_width="wrap_content"
-                android:layout_height="36dp"
-                android:backgroundTint="@android:color/holo_red_dark"
-                android:paddingLeft="12dp"
-                android:paddingRight="12dp"
-                android:text="Cancel"
-                android:textAllCaps="false"
-                android:textColor="@color/white"
-                android:textSize="12sp" />
         </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btn_cancel"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="8dp"
+            android:backgroundTint="@android:color/holo_red_dark"
+            android:scaleType="center"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            android:tint="@color/white"
+            android:contentDescription="Cancel booking" />
     </LinearLayout>
 </androidx.cardview.widget.CardView>

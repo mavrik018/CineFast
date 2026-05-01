@@ -1,5 +1,6 @@
 package com.example.cinefast.fragments;
 
+import android.app.AlertDialog;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,6 +11,11 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.Locale;
 import com.example.cinefast.R;
 import com.example.cinefast.adapters.BookingAdapter;
 import com.example.cinefast.models.Booking;
@@ -38,6 +44,8 @@ public class MyBookingsFragment extends Fragment {
         recyclerView = view.findViewById(R.id.rv_bookings);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         bookingList = new ArrayList<>();
+        adapter = new BookingAdapter(getContext(), bookingList, this::requestCancelBooking);
+        recyclerView.setAdapter(adapter);
         
         currentUser = FirebaseAuth.getInstance().getCurrentUser();
         databaseReference = FirebaseDatabase.getInstance().getReference("bookings");
@@ -63,8 +71,7 @@ public class MyBookingsFragment extends Fragment {
                             bookingList.add(booking);
                         }
                     }
-                    adapter = new BookingAdapter(getContext(), bookingList, booking -> cancelBooking(booking));
-                    recyclerView.setAdapter(adapter);
+                    adapter.notifyDataSetChanged();
                 }
 
                 @Override
@@ -74,9 +81,40 @@ public class MyBookingsFragment extends Fragment {
             });
     }
 
+    private void requestCancelBooking(Booking booking) {
+        if (booking == null) {
+            return;
+        }
+
+        if (!isBookingInFuture(booking.getBookingDate())) {
+            Toast.makeText(getContext(), "Cannot cancel past bookings", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        new AlertDialog.Builder(getContext())
+            .setTitle("Cancel Booking")
+            .setMessage("Are you sure you want to cancel this booking?")
+            .setPositiveButton("Yes", (dialog, which) -> cancelBooking(booking))
+            .setNegativeButton("No", null)
+            .show();
+    }
+
+    private boolean isBookingInFuture(String bookingDate) {
+        if (bookingDate == null || bookingDate.isEmpty()) {
+            return false;
+        }
+        SimpleDateFormat format = new SimpleDateFormat("dd-MM-yyyy HH:mm", Locale.getDefault());
+        try {
+            Date bookedDate = format.parse(bookingDate);
+            return bookedDate != null && bookedDate.after(new Date());
+        } catch (ParseException e) {
+            return false;
+        }
+    }
+
     private void cancelBooking(Booking booking) {
         databaseReference.child(booking.getBookingId()).removeValue()
-            .addOnSuccessListener(aVoid -> Toast.makeText(getContext(), "Booking cancelled", Toast.LENGTH_SHORT).show())
+            .addOnSuccessListener(aVoid -> Toast.makeText(getContext(), "Booking Cancelled Successfully", Toast.LENGTH_SHORT).show())
             .addOnFailureListener(e -> Toast.makeText(getContext(), "Failed to cancel booking", Toast.LENGTH_SHORT).show());
     }
 }

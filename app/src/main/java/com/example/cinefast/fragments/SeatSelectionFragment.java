@@ -53,12 +53,7 @@ public class SeatSelectionFragment extends Fragment {
         }
 
         initializeSeats(view);
-        
-        if (selectedMovie != null && selectedMovie.isComingSoon()) {
-            setupComingSoonState();
-        } else {
-            setupNowShowingState();
-        }
+        setupNowShowingState();
 
         return view;
     }
@@ -103,41 +98,39 @@ public class SeatSelectionFragment extends Fragment {
 
         btnBookSeats.setOnClickListener(v -> {
             if (selectedSeats.isEmpty()) {
-                Toast.makeText(getContext(), "Please select at least one seat", Toast.LENGTH_SHORT).show();
-            } else {
-                Toast.makeText(getContext(), "Booking Confirmed!", Toast.LENGTH_SHORT).show();
-                
-                for (View seat : allSeats) {
-                    String seatNumber = (String) seat.getTag();
-                    if (selectedSeats.contains(seatNumber)) {
-                        seat.setBackgroundColor(COLOR_BOOKED);
-                        seat.setEnabled(false);
-                    }
-                }
-                updateSeatInfo();
-
-                String seatsText = String.join(", ", selectedSeats);
-                int totalPrice = selectedSeats.size() * SEAT_PRICE;
-                if (selectedMovie != null) {
-                    selectedMovie.setTicketPrice(totalPrice);
-                }
-
-                Bundle bundle = new Bundle();
-                bundle.putString("selected_seats", seatsText);
-                bundle.putInt("seat_total", totalPrice);
-                bundle.putInt("seat_count", selectedSeats.size());
-                bundle.putDouble("grand_total", (double) totalPrice);
-                if (selectedMovie != null) {
-                    bundle.putSerializable("selected_movie", selectedMovie);
-                }
-
-                com.example.cinefast.fragments.TicketSummaryFragment summaryFragment = new com.example.cinefast.fragments.TicketSummaryFragment();
-                summaryFragment.setArguments(bundle);
-                getParentFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, summaryFragment)
-                        .addToBackStack(null)
-                        .commit();
+                return;
             }
+
+            for (View seat : allSeats) {
+                String seatNumber = (String) seat.getTag();
+                if (selectedSeats.contains(seatNumber)) {
+                    seat.setBackgroundColor(COLOR_BOOKED);
+                    seat.setEnabled(false);
+                }
+            }
+            updateSeatInfo();
+
+            String seatsText = String.join(", ", selectedSeats);
+            int totalPrice = selectedSeats.size() * SEAT_PRICE;
+            if (selectedMovie != null) {
+                selectedMovie.setTicketPrice(totalPrice);
+            }
+
+            Bundle bundle = new Bundle();
+            bundle.putString("selected_seats", seatsText);
+            bundle.putInt("seat_total", totalPrice);
+            bundle.putInt("seat_count", selectedSeats.size());
+            bundle.putDouble("grand_total", (double) totalPrice);
+            if (selectedMovie != null) {
+                bundle.putSerializable("selected_movie", selectedMovie);
+            }
+
+            com.example.cinefast.fragments.TicketSummaryFragment summaryFragment = new com.example.cinefast.fragments.TicketSummaryFragment();
+            summaryFragment.setArguments(bundle);
+            getParentFragmentManager().beginTransaction()
+                    .replace(R.id.fragment_container, summaryFragment)
+                    .addToBackStack(null)
+                    .commit();
         });
 
         btnProceedToSnacks.setOnClickListener(v -> {

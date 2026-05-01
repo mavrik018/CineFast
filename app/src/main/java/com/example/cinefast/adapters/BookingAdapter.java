@@ -4,7 +4,8 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -38,6 +39,8 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.ViewHold
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Booking booking = bookingList.get(position);
+        int posterResId = booking.getPosterResId() != 0 ? booking.getPosterResId() : R.drawable.ic_launcher_foreground;
+        holder.moviePoster.setImageResource(posterResId);
         holder.tvMovieName.setText(booking.getMovieName());
         holder.tvDate.setText(booking.getBookingDate());
         holder.tvSeats.setText("Seats: " + booking.getSeats());
@@ -57,11 +60,13 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.ViewHold
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
+        ImageView moviePoster;
         TextView tvMovieName, tvDate, tvSeats, tvSnacks, tvTotal;
-        Button btnCancel;
+        ImageButton btnCancel;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
+            moviePoster = itemView.findViewById(R.id.iv_movie_poster);
             tvMovieName = itemView.findViewById(R.id.tv_movie_name);
             tvDate = itemView.findViewById(R.id.tv_booking_date);
             tvSeats = itemView.findViewById(R.id.tv_seats);

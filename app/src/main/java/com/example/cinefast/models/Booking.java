@@ -10,12 +10,13 @@ public class Booking implements Serializable {
     private String snacks;
     private double totalAmount;
     private String bookingDate;
+    private int posterResId;
 
     public Booking() {
         // Default constructor required for Firebase
     }
 
-    public Booking(String bookingId, String userId, String movieName, String seats, String snacks, double totalAmount, String bookingDate) {
+    public Booking(String bookingId, String userId, String movieName, String seats, String snacks, double totalAmount, String bookingDate, int posterResId) {
         this.bookingId = bookingId;
         this.userId = userId;
         this.movieName = movieName;
@@ -23,6 +24,7 @@ public class Booking implements Serializable {
         this.snacks = snacks;
         this.totalAmount = totalAmount;
         this.bookingDate = bookingDate;
+        this.posterResId = posterResId;
     }
 
     public String getBookingId() {
@@ -79,5 +81,13 @@ public class Booking implements Serializable {
 
     public void setBookingDate(String bookingDate) {
         this.bookingDate = bookingDate;
+    }
+
+    public int getPosterResId() {
+        return posterResId;
+    }
+
+    public void setPosterResId(int posterResId) {
+        this.posterResId = posterResId;
     }
 }

@@ -16,6 +16,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import java.util.Calendar;
+import java.util.Date;
+
 import com.example.cinefast.R;
 import com.example.cinefast.models.Movie;
 
@@ -129,12 +132,20 @@ public class TicketSummaryFragment extends Fragment {
                 String userId = user.getUid();
                 com.google.firebase.database.DatabaseReference ref = com.google.firebase.database.FirebaseDatabase.getInstance().getReference("bookings");
                 String bookingId = ref.push().getKey();
-                
-                String currentDate = new java.text.SimpleDateFormat("dd-MM-yyyy HH:mm", java.util.Locale.getDefault()).format(new java.util.Date());
-                
+
+                String bookingDate = new java.text.SimpleDateFormat("dd-MM-yyyy HH:mm", java.util.Locale.getDefault()).format(new Date());
+                if (selectedMovie != null && selectedMovie.isComingSoon()) {
+                    bookingDate = getFutureBookingDate();
+                }
+
+                int posterResId = R.drawable.ic_launcher_foreground;
+                if (selectedMovie != null) {
+                    posterResId = selectedMovie.getImageResId();
+                }
+
                 com.example.cinefast.models.Booking booking = new com.example.cinefast.models.Booking(
-                        bookingId, userId, movieName, seats, snacks, grandTotal, currentDate);
-                
+                        bookingId, userId, movieName, seats, snacks, grandTotal, bookingDate, posterResId);
+
                 if (bookingId != null) {
                     ref.child(bookingId).setValue(booking)
                         .addOnSuccessListener(aVoid -> Toast.makeText(getContext(), "Booking synced to cloud!", Toast.LENGTH_SHORT).show())
@@ -164,5 +175,14 @@ public class TicketSummaryFragment extends Fragment {
             intent.putExtra(Intent.EXTRA_TEXT, ticketDetails);
             startActivity(Intent.createChooser(intent, "Share Ticket Via"));
         });
+    }
+
+    private String getFutureBookingDate() {
+        Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.DAY_OF_YEAR, 7);
+        calendar.set(Calendar.HOUR_OF_DAY, 20);
+        calendar.set(Calendar.MINUTE, 0);
+        calendar.set(Calendar.SECOND, 0);
+        return new java.text.SimpleDateFormat("dd-MM-yyyy HH:mm", java.util.Locale.getDefault()).format(calendar.getTime());
     }
 }
